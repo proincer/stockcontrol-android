@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Control de Stock</string>
+    <string name="material_code_value">Código: %1$d</string>
+    <string name="stock_value">Existencias: %1$d</string>
+    <string name="low_stock">Stock bajo</string>
+    <string name="products">Productos</string>
+    <string name="error_loading_products">No se han podido cargar los productos</string>
+</resources>
