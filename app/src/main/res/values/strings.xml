@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">StockControl</string>
+    <string name="material_code_value">Code: %1$d</string>
+    <string name="stock_value">Stock: %1$d</string>
+    <string name="low_stock">Low stock</string>
+    <string name="products">Products</string>
+    <string name="error_loading_products">Could not load products</string>
 </resources>

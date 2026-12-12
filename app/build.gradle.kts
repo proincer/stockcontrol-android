@@ -34,27 +34,21 @@ android {
 
 dependencies {
     implementation(libs.activity.ktx)
-    implementation(libs.appcompat)
     implementation(libs.constraintlayout)
-    implementation(libs.material)
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
-
-
-
     implementation(libs.appcompat)
     implementation(libs.material)
-    // ... the lines that were already there ...
 
+    // Recyclerview
+    implementation("androidx.recyclerview:recyclerview:1.4.0")
     // Lombok
     compileOnly("org.projectlombok:lombok:1.18.46")
     annotationProcessor("org.projectlombok:lombok:1.18.46")
-
     // Room (local database)
     implementation("androidx.room:room-runtime:2.8.5")
     annotationProcessor("androidx.room:room-compiler:2.8.5")
-
     // Retrofit + Gson (API REST)
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
