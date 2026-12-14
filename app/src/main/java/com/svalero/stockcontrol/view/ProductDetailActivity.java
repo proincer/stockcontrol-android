@@ -2,6 +2,7 @@ package com.svalero.stockcontrol.view;
 
 import static com.svalero.stockcontrol.util.Constants.PRODUCT_ID;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -55,6 +56,12 @@ public class ProductDetailActivity extends AppCompatActivity implements ProductD
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.action_edit) {
+            Intent intent = new Intent(this, ProductFormActivity.class);
+            intent.putExtra(PRODUCT_ID, productId);
+            startActivity(intent);
+            return true;
+        }
         if (item.getItemId() == R.id.action_delete) {
             showDeleteDialog();
             return true;

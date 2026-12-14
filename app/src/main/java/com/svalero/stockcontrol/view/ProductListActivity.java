@@ -1,5 +1,6 @@
 package com.svalero.stockcontrol.view;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -72,6 +73,10 @@ public class ProductListActivity extends AppCompatActivity implements ProductLis
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.action_add) {
+            startActivity(new Intent(this, ProductFormActivity.class));
+            return true;
+        }
         if (item.getItemId() == R.id.action_refresh) {
             presenter.loadProducts();
             return true;
