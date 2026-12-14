@@ -63,6 +63,19 @@
     <string name="register">Registrar</string>
     <string name="movement_saved_value">Movimiento guardado. %1$s: nuevo stock %2$d</string>
     <string name="movement_options_not_loaded">Aún no se han cargado los productos o los empleados</string>
+    <string name="inventory_counts">Recuentos de inventario</string>
+    <string name="new_count">Nuevo recuento</string>
+    <string name="edit_count">Editar recuento</string>
+    <string name="counted_quantity">Cantidad contada</string>
+    <string name="notes">Notas</string>
+    <string name="reviewed">Revisado</string>
+    <string name="counted_value">Contado: %1$d · Código: %2$d</string>
+    <string name="no_counts">Todavía no hay recuentos. Pulsa + para añadir uno.</string>
+    <string name="count_saved">Recuento guardado</string>
+    <string name="count_deleted">Recuento eliminado</string>
+    <string name="delete_count_title">Eliminar recuento</string>
+    <string name="delete_count_message">¿Seguro que quieres eliminar este recuento?</string>
+    <string name="products_not_loaded">Aún no se han cargado los productos</string>
     <string-array name="movement_types">
         <item>Entrada (suma stock)</item>
         <item>Salida (resta stock)</item>

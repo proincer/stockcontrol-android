@@ -60,6 +60,18 @@
             android:label="@string/register_movement"
             android:parentActivityName=".view.MainActivity"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.CountListActivity"
+            android:exported="false"
+            android:label="@string/inventory_counts"
+            android:parentActivityName=".view.MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.CountFormActivity"
+            android:exported="false"
+            android:label="@string/new_count"
+            android:parentActivityName=".view.CountListActivity"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

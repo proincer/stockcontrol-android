@@ -36,4 +36,11 @@
         android:layout_height="wrap_content"
         android:onClick="goToMovement"
         android:text="@string/register_movement" />
+
+    <Button
+        android:id="@+id/btn_counts"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:onClick="goToCounts"
+        android:text="@string/inventory_counts" />
 </LinearLayout>
