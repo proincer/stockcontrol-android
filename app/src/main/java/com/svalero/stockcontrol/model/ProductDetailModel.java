@@ -5,6 +5,8 @@ import com.svalero.stockcontrol.api.StockControlApiInterface;
 import com.svalero.stockcontrol.contract.ProductDetailContract;
 import com.svalero.stockcontrol.domain.Product;
 
+import com.svalero.stockcontrol.util.ErrorUtils;
+
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -21,7 +23,7 @@ public class ProductDetailModel implements ProductDetailContract.Model {
                 if (response.isSuccessful()) {
                     listener.onLoadProductSuccess(response.body());
                 } else {
-                    listener.onLoadProductError("Error " + response.code());
+                    listener.onLoadProductError(ErrorUtils.getErrorMessage(response));
                 }
             }
 
@@ -42,7 +44,7 @@ public class ProductDetailModel implements ProductDetailContract.Model {
                 if (response.isSuccessful()) {
                     listener.onDeleteProductSuccess();
                 } else {
-                    listener.onDeleteProductError("Error " + response.code());
+                    listener.onDeleteProductError(ErrorUtils.getErrorMessage(response));
                 }
             }
 
