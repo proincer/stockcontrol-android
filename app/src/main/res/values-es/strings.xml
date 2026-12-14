@@ -21,4 +21,22 @@
     <string name="yes">Sí</string>
     <string name="no">No</string>
     <string name="product_deleted">Producto eliminado</string>
+    <string name="new_product">Nuevo producto</string>
+    <string name="edit_product">Editar producto</string>
+    <string name="add">Añadir</string>
+    <string name="edit">Editar</string>
+    <string name="material_code">Código de material (10 dígitos)</string>
+    <string name="description">Descripción</string>
+    <string name="unit_of_measure">Unidad de medida</string>
+    <string name="price">Precio</string>
+    <string name="stock">Existencias</string>
+    <string name="min_stock">Stock mínimo</string>
+    <string name="category">Categoría</string>
+    <string name="supplier">Proveedor</string>
+    <string name="location">Ubicación</string>
+    <string name="save">Guardar</string>
+    <string name="product_saved">Producto guardado</string>
+    <string name="required_field">Este campo es obligatorio</string>
+    <string name="invalid_number">Revisa los campos numéricos</string>
+    <string name="options_not_loaded">Aún no se han cargado las categorías, proveedores o ubicaciones</string>
 </resources>
