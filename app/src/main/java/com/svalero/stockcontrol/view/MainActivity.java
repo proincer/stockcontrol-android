@@ -25,6 +25,11 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
     }
+    public void goToCounts(View view) {
+        Intent intent = new Intent(this, CountListActivity.class);
+        startActivity(intent);
+    }
+
     public void goToMovement(View view) {
         Intent intent = new Intent(this, MovementActivity.class);
         startActivity(intent);
