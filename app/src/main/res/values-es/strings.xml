@@ -54,4 +54,18 @@
     <string name="delete_supplier_title">Eliminar proveedor</string>
     <string name="delete_supplier_message">¿Seguro que quieres eliminar este proveedor?</string>
     <string name="error_loading_suppliers">No se han podido cargar los proveedores</string>
+    <string name="register_movement">Movimiento de stock</string>
+    <string name="product">Producto</string>
+    <string name="employee">Empleado</string>
+    <string name="movement_type">Tipo de movimiento</string>
+    <string name="quantity">Cantidad</string>
+    <string name="reason">Motivo (opcional)</string>
+    <string name="register">Registrar</string>
+    <string name="movement_saved_value">Movimiento guardado. %1$s: nuevo stock %2$d</string>
+    <string name="movement_options_not_loaded">Aún no se han cargado los productos o los empleados</string>
+    <string-array name="movement_types">
+        <item>Entrada (suma stock)</item>
+        <item>Salida (resta stock)</item>
+        <item>Ajuste (fija el stock)</item>
+    </string-array>
 </resources>
