@@ -7,6 +7,8 @@ import com.svalero.stockcontrol.domain.Product;
 
 import java.util.List;
 
+import com.svalero.stockcontrol.util.ErrorUtils;
+
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -23,7 +25,7 @@ public class ProductListModel implements ProductListContract.Model {
                 if (response.isSuccessful()) {
                     listener.onLoadProductsSuccess(response.body());
                 } else {
-                    listener.onLoadProductsError("Error " + response.code());
+                    listener.onLoadProductsError(ErrorUtils.getErrorMessage(response));
                 }
             }
 
