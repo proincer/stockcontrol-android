@@ -1,7 +1,10 @@
 package com.svalero.stockcontrol.api;
 
 import com.svalero.stockcontrol.domain.Category;
+import com.svalero.stockcontrol.domain.Employee;
 import com.svalero.stockcontrol.domain.Location;
+import com.svalero.stockcontrol.domain.Movement;
+import com.svalero.stockcontrol.domain.MovementInDto;
 import com.svalero.stockcontrol.domain.Product;
 import com.svalero.stockcontrol.domain.ProductInDto;
 import com.svalero.stockcontrol.domain.Supplier;
@@ -56,4 +59,11 @@ public interface StockControlApiInterface {
 
     @GET("locations")
     Call<List<Location>> getLocations();
+
+    // Employees and movements
+    @GET("employees")
+    Call<List<Employee>> getEmployees();
+
+    @POST("movements")
+    Call<Movement> addMovement(@Body MovementInDto movementInDto);
 }

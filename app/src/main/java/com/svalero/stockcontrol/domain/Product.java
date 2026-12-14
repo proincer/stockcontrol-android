@@ -26,4 +26,9 @@ public class Product {
     private String supplierName;
     private long locationId;
     private String locationCode;
+
+    @Override
+    public String toString() {
+        return description + " (" + materialCode + ")";
+    }
 }

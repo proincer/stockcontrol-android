@@ -29,4 +29,11 @@
         android:layout_height="wrap_content"
         android:onClick="goToSuppliers"
         android:text="@string/suppliers" />
+
+    <Button
+        android:id="@+id/btn_movement"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:onClick="goToMovement"
+        android:text="@string/register_movement" />
 </LinearLayout>

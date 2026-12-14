@@ -54,6 +54,12 @@
             android:label="@string/new_supplier"
             android:parentActivityName=".view.SupplierListActivity"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.MovementActivity"
+            android:exported="false"
+            android:label="@string/register_movement"
+            android:parentActivityName=".view.MainActivity"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

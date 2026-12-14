@@ -53,6 +53,20 @@
     <string name="delete_supplier_title">Delete supplier</string>
     <string name="delete_supplier_message">Are you sure you want to delete this supplier?</string>
     <string name="error_loading_suppliers">Could not load suppliers</string>
+    <string name="register_movement">Stock movement</string>
+    <string name="product">Product</string>
+    <string name="employee">Employee</string>
+    <string name="movement_type">Movement type</string>
+    <string name="quantity">Quantity</string>
+    <string name="reason">Reason (optional)</string>
+    <string name="register">Register</string>
+    <string name="movement_saved_value">Movement saved. %1$s: new stock %2$d</string>
+    <string name="movement_options_not_loaded">Products or employees have not been loaded yet</string>
+    <string-array name="movement_types">
+        <item>Entry (adds stock)</item>
+        <item>Exit (subtracts stock)</item>
+        <item>Adjustment (sets stock)</item>
+    </string-array>
     <string-array name="units_of_measure" translatable="false">
         <item>UD</item>
         <item>CAJA</item>

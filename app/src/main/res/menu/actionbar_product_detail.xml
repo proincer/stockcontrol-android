@@ -13,4 +13,9 @@
         android:icon="@drawable/ic_delete"
         android:title="@string/delete"
         app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_movement"
+        android:title="@string/register_movement"
+        app:showAsAction="never" />
 </menu>
