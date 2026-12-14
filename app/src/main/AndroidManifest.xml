@@ -27,6 +27,8 @@
         <activity
             android:name=".view.ProductListActivity"
             android:exported="false"
+            android:label="@string/products"
+            android:parentActivityName=".view.MainActivity"
             android:windowSoftInputMode="adjustResize" />
     </application>
 

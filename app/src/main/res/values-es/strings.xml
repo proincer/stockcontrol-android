@@ -6,4 +6,5 @@
     <string name="low_stock">Stock bajo</string>
     <string name="products">Productos</string>
     <string name="error_loading_products">No se han podido cargar los productos</string>
+    <string name="refresh">Actualizar</string>
 </resources>

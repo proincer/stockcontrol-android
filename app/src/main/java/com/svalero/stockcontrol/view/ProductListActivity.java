@@ -1,6 +1,8 @@
 package com.svalero.stockcontrol.view;
 
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
@@ -60,5 +62,20 @@ public class ProductListActivity extends AppCompatActivity implements ProductLis
     public void showErrorMessage(String message) {
         Toast.makeText(this, getString(R.string.error_loading_products) + ": " + message,
                 Toast.LENGTH_LONG).show();
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.actionbar_product_list, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.action_refresh) {
+            presenter.loadProducts();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 }
