@@ -7,4 +7,18 @@
     <string name="products">Productos</string>
     <string name="error_loading_products">No se han podido cargar los productos</string>
     <string name="refresh">Actualizar</string>
+    <string name="product_detail">Detalle del producto</string>
+    <string name="min_stock_value">Stock mínimo: %1$d</string>
+    <string name="price_value">Precio: %1$.2f €</string>
+    <string name="unit_value">Unidad: %1$s</string>
+    <string name="category_value">Categoría: %1$s</string>
+    <string name="supplier_value">Proveedor: %1$s</string>
+    <string name="location_value">Ubicación: %1$s</string>
+    <string name="active">Activo</string>
+    <string name="delete">Eliminar</string>
+    <string name="delete_product_title">Eliminar producto</string>
+    <string name="delete_product_message">¿Seguro que quieres eliminar este producto?</string>
+    <string name="yes">Sí</string>
+    <string name="no">No</string>
+    <string name="product_deleted">Producto eliminado</string>
 </resources>

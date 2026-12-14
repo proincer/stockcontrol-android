@@ -1,6 +1,9 @@
 package com.svalero.stockcontrol.adapter;
 
+import static com.svalero.stockcontrol.util.Constants.PRODUCT_ID;
+
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.svalero.stockcontrol.R;
 import com.svalero.stockcontrol.domain.Product;
+import com.svalero.stockcontrol.view.ProductDetailActivity;
 
 import java.util.List;
 
@@ -50,6 +54,12 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductH
         } else {
             holder.ivLowStock.setVisibility(View.INVISIBLE);
         }
+
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(context, ProductDetailActivity.class);
+            intent.putExtra(PRODUCT_ID, product.getId());
+            context.startActivity(intent);
+        });
     }
 
     @Override

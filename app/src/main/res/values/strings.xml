@@ -6,4 +6,18 @@
     <string name="products">Products</string>
     <string name="error_loading_products">Could not load products</string>
     <string name="refresh">Refresh</string>
+    <string name="product_detail">Product detail</string>
+    <string name="min_stock_value">Minimum stock: %1$d</string>
+    <string name="price_value">Price: %1$.2f €</string>
+    <string name="unit_value">Unit: %1$s</string>
+    <string name="category_value">Category: %1$s</string>
+    <string name="supplier_value">Supplier: %1$s</string>
+    <string name="location_value">Location: %1$s</string>
+    <string name="active">Active</string>
+    <string name="delete">Delete</string>
+    <string name="delete_product_title">Delete product</string>
+    <string name="delete_product_message">Are you sure you want to delete this product?</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="product_deleted">Product deleted</string>
 </resources>
