@@ -39,4 +39,19 @@
     <string name="required_field">Este campo es obligatorio</string>
     <string name="invalid_number">Revisa los campos numéricos</string>
     <string name="options_not_loaded">Aún no se han cargado las categorías, proveedores o ubicaciones</string>
+    <string name="suppliers">Proveedores</string>
+    <string name="new_supplier">Nuevo proveedor</string>
+    <string name="edit_supplier">Editar proveedor</string>
+    <string name="supplier_code">Código de proveedor (10-20 mayúsculas/dígitos)</string>
+    <string name="name">Nombre</string>
+    <string name="email">Correo electrónico</string>
+    <string name="phone">Teléfono (9 dígitos)</string>
+    <string name="rating">Valoración (0-5)</string>
+    <string name="delivery_days">Días de entrega</string>
+    <string name="supplier_info_value">Valoración: %1$.1f · Entrega: %2$d días</string>
+    <string name="supplier_saved">Proveedor guardado</string>
+    <string name="supplier_deleted">Proveedor eliminado</string>
+    <string name="delete_supplier_title">Eliminar proveedor</string>
+    <string name="delete_supplier_message">¿Seguro que quieres eliminar este proveedor?</string>
+    <string name="error_loading_suppliers">No se han podido cargar los proveedores</string>
 </resources>

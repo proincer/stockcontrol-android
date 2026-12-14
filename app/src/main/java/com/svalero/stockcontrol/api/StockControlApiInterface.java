@@ -5,6 +5,7 @@ import com.svalero.stockcontrol.domain.Location;
 import com.svalero.stockcontrol.domain.Product;
 import com.svalero.stockcontrol.domain.ProductInDto;
 import com.svalero.stockcontrol.domain.Supplier;
+import com.svalero.stockcontrol.domain.SupplierInDto;
 
 import java.util.List;
 
@@ -40,6 +41,18 @@ public interface StockControlApiInterface {
 
     @GET("suppliers")
     Call<List<Supplier>> getSuppliers();
+
+    @GET("suppliers/{id}")
+    Call<Supplier> getSupplier(@Path("id") long id);
+
+    @POST("suppliers")
+    Call<Supplier> addSupplier(@Body SupplierInDto supplierInDto);
+
+    @PUT("suppliers/{id}")
+    Call<Supplier> modifySupplier(@Path("id") long id, @Body SupplierInDto supplierInDto);
+
+    @DELETE("suppliers/{id}")
+    Call<Void> deleteSupplier(@Path("id") long id);
 
     @GET("locations")
     Call<List<Location>> getLocations();

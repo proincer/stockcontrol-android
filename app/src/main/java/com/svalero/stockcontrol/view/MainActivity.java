@@ -25,6 +25,11 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
     }
+    public void goToSuppliers(View view) {
+        Intent intent = new Intent(this, SupplierListActivity.class);
+        startActivity(intent);
+    }
+
     public void goToProducts(View view) {
         Intent intent = new Intent(this, ProductListActivity.class);
         startActivity(intent);

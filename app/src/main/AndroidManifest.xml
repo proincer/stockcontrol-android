@@ -42,6 +42,18 @@
             android:label="@string/new_product"
             android:parentActivityName=".view.ProductListActivity"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.SupplierListActivity"
+            android:exported="false"
+            android:label="@string/suppliers"
+            android:parentActivityName=".view.MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.SupplierFormActivity"
+            android:exported="false"
+            android:label="@string/new_supplier"
+            android:parentActivityName=".view.SupplierListActivity"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
