@@ -1,14 +1,11 @@
 package com.svalero.stockcontrol.view;
 
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -27,6 +24,7 @@ import com.svalero.stockcontrol.R;
 import com.svalero.stockcontrol.contract.SupplierListContract;
 import com.svalero.stockcontrol.domain.Supplier;
 import com.svalero.stockcontrol.presenter.SupplierListPresenter;
+import com.svalero.stockcontrol.util.MapUtils;
 
 import java.util.List;
 
@@ -72,7 +70,7 @@ public class SupplierMapActivity extends AppCompatActivity implements SupplierLi
     @Override
     public void listSuppliers(List<Supplier> suppliers) {
         pointAnnotationManager.deleteAll();
-        Bitmap markerIcon = getBitmapFromDrawable(R.drawable.ic_marker);
+        Bitmap markerIcon = MapUtils.getBitmapFromDrawable(this, R.drawable.ic_marker);
 
         for (Supplier supplier : suppliers) {
             // Suppliers without coordinates cannot be placed on the map
@@ -86,17 +84,6 @@ public class SupplierMapActivity extends AppCompatActivity implements SupplierLi
                     .withTextOffset(java.util.Arrays.asList(0.0, 1.8));
             pointAnnotationManager.create(marker);
         }
-    }
-
-    // Mapbox needs a Bitmap for the marker; our icon is a vector drawable, so we draw it into one
-    private Bitmap getBitmapFromDrawable(int drawableId) {
-        Drawable drawable = ContextCompat.getDrawable(this, drawableId);
-        Bitmap bitmap = Bitmap.createBitmap(drawable.getIntrinsicWidth(),
-                drawable.getIntrinsicHeight(), Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(bitmap);
-        drawable.setBounds(0, 0, canvas.getWidth(), canvas.getHeight());
-        drawable.draw(canvas);
-        return bitmap;
     }
 
     @Override

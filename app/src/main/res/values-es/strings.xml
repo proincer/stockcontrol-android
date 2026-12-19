@@ -64,6 +64,9 @@
     <string name="movement_saved_value">Movimiento guardado. %1$s: nuevo stock %2$d</string>
     <string name="movement_options_not_loaded">Aún no se han cargado los productos o los empleados</string>
     <string name="suppliers_map">Mapa de proveedores</string>
+    <string name="supplier_location">Ubicación (toca en el mapa)</string>
+    <string name="no_location">Sin ubicación seleccionada</string>
+    <string name="coordinates_value">Lat: %1$.5f · Lng: %2$.5f</string>
     <string name="inventory_counts">Recuentos de inventario</string>
     <string name="new_count">Nuevo recuento</string>
     <string name="edit_count">Editar recuento</string>
