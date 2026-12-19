@@ -18,4 +18,6 @@ public class SupplierInDto {
     private Float rating;
     private Integer deliveryDays;
     private Boolean active;
+    private Double latitude;
+    private Double longitude;
 }

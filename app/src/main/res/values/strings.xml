@@ -63,6 +63,9 @@
     <string name="movement_saved_value">Movement saved. %1$s: new stock %2$d</string>
     <string name="movement_options_not_loaded">Products or employees have not been loaded yet</string>
     <string name="suppliers_map">Suppliers map</string>
+    <string name="supplier_location">Location (tap on the map)</string>
+    <string name="no_location">No location selected</string>
+    <string name="coordinates_value">Lat: %1$.5f · Lng: %2$.5f</string>
     <string name="inventory_counts">Inventory counts</string>
     <string name="new_count">New count</string>
     <string name="edit_count">Edit count</string>

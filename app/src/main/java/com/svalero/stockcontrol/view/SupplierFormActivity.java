@@ -5,9 +5,11 @@ import static com.svalero.stockcontrol.util.Constants.SUPPLIER_ID;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
@@ -17,11 +19,23 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.mapbox.geojson.Point;
+import com.mapbox.maps.CameraOptions;
+import com.mapbox.maps.MapView;
+import com.mapbox.maps.Style;
+import com.mapbox.maps.plugin.Plugin;
+import com.mapbox.maps.plugin.annotation.AnnotationConfig;
+import com.mapbox.maps.plugin.annotation.AnnotationPlugin;
+import com.mapbox.maps.plugin.annotation.generated.PointAnnotationManager;
+import com.mapbox.maps.plugin.annotation.generated.PointAnnotationManagerKt;
+import com.mapbox.maps.plugin.annotation.generated.PointAnnotationOptions;
+import com.mapbox.maps.plugin.gestures.GesturesPlugin;
 import com.svalero.stockcontrol.R;
 import com.svalero.stockcontrol.contract.SupplierFormContract;
 import com.svalero.stockcontrol.domain.Supplier;
 import com.svalero.stockcontrol.domain.SupplierInDto;
 import com.svalero.stockcontrol.presenter.SupplierFormPresenter;
+import com.svalero.stockcontrol.util.MapUtils;
 
 public class SupplierFormActivity extends AppCompatActivity implements SupplierFormContract.View {
 
@@ -35,6 +49,11 @@ public class SupplierFormActivity extends AppCompatActivity implements SupplierF
     private EditText etRating;
     private EditText etDeliveryDays;
     private CheckBox cbActive;
+    private TextView tvCoordinates;
+    private MapView mapView;
+    private PointAnnotationManager pointAnnotationManager;
+    private Double latitude;     // location chosen on the map (null = none)
+    private Double longitude;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,6 +73,9 @@ public class SupplierFormActivity extends AppCompatActivity implements SupplierF
         etRating = findViewById(R.id.et_rating);
         etDeliveryDays = findViewById(R.id.et_delivery_days);
         cbActive = findViewById(R.id.cb_active);
+        tvCoordinates = findViewById(R.id.tv_coordinates);
+        mapView = findViewById(R.id.map_view);
+        initializeMap();
 
         supplierId = getIntent().getLongExtra(SUPPLIER_ID, 0);
         setTitle(supplierId == 0 ? R.string.new_supplier : R.string.edit_supplier);
@@ -62,6 +84,45 @@ public class SupplierFormActivity extends AppCompatActivity implements SupplierF
         if (supplierId != 0) {
             presenter.loadSupplier(supplierId);
         }
+    }
+
+    private void initializeMap() {
+        mapView.getMapboxMap().setCamera(new CameraOptions.Builder()
+                .center(Point.fromLngLat(-0.8891, 41.6488))
+                .zoom(6.0)
+                .build());
+        mapView.getMapboxMap().loadStyle(Style.MAPBOX_STREETS);
+
+        AnnotationPlugin annotationPlugin = mapView.getPlugin(Plugin.MAPBOX_ANNOTATION_PLUGIN_ID);
+        pointAnnotationManager = PointAnnotationManagerKt.createPointAnnotationManager(
+                annotationPlugin, new AnnotationConfig());
+
+        // Tapping on the map selects the supplier location
+        GesturesPlugin gesturesPlugin = mapView.getPlugin(Plugin.MAPBOX_GESTURES_PLUGIN_ID);
+        gesturesPlugin.addOnMapClickListener(point -> {
+            setLocation(point.latitude(), point.longitude());
+            return true;
+        });
+
+        // The form is inside a ScrollView: while touching the map, the ScrollView must not
+        // steal the gesture, so the map can be moved and zoomed
+        mapView.setOnTouchListener((v, event) -> {
+            if (event.getAction() == MotionEvent.ACTION_DOWN) {
+                v.getParent().requestDisallowInterceptTouchEvent(true);
+            }
+            return false;
+        });
+    }
+
+    // Saves the chosen location, draws the marker and shows the coordinates
+    private void setLocation(double latitude, double longitude) {
+        this.latitude = latitude;
+        this.longitude = longitude;
+        pointAnnotationManager.deleteAll();
+        pointAnnotationManager.create(new PointAnnotationOptions()
+                .withPoint(Point.fromLngLat(longitude, latitude))
+                .withIconImage(MapUtils.getBitmapFromDrawable(this, R.drawable.ic_marker)));
+        tvCoordinates.setText(getString(R.string.coordinates_value, latitude, longitude));
     }
 
     @Override
@@ -111,6 +172,8 @@ public class SupplierFormActivity extends AppCompatActivity implements SupplierF
                     .rating(parseFloatOrNull(etRating))
                     .deliveryDays(parseIntegerOrNull(etDeliveryDays))
                     .active(cbActive.isChecked())
+                    .latitude(latitude)
+                    .longitude(longitude)
                     .build();
         } catch (NumberFormatException e) {
             Toast.makeText(this, R.string.invalid_number, Toast.LENGTH_LONG).show();
@@ -145,6 +208,14 @@ public class SupplierFormActivity extends AppCompatActivity implements SupplierF
         etRating.setText(String.valueOf(supplier.getRating()));
         etDeliveryDays.setText(String.valueOf(supplier.getDeliveryDays()));
         cbActive.setChecked(supplier.isActive());
+        if (supplier.getLatitude() != null && supplier.getLongitude() != null) {
+            setLocation(supplier.getLatitude(), supplier.getLongitude());
+            // Centre the map on the supplier
+            mapView.getMapboxMap().setCamera(new CameraOptions.Builder()
+                    .center(Point.fromLngLat(supplier.getLongitude(), supplier.getLatitude()))
+                    .zoom(12.0)
+                    .build());
+        }
     }
 
     @Override
@@ -165,6 +236,10 @@ public class SupplierFormActivity extends AppCompatActivity implements SupplierF
         etRating.setText("");
         etDeliveryDays.setText("");
         cbActive.setChecked(true);
+        latitude = null;
+        longitude = null;
+        pointAnnotationManager.deleteAll();
+        tvCoordinates.setText(R.string.no_location);
         etSupplierCode.requestFocus();
     }
 
