@@ -66,6 +66,10 @@ public class SupplierListActivity extends AppCompatActivity implements SupplierL
             startActivity(new Intent(this, SupplierFormActivity.class));
             return true;
         }
+        if (item.getItemId() == R.id.action_map) {
+            startActivity(new Intent(this, SupplierMapActivity.class));
+            return true;
+        }
         if (item.getItemId() == R.id.action_refresh) {
             presenter.loadSuppliers();
             return true;

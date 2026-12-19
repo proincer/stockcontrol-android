@@ -72,6 +72,11 @@
             android:label="@string/new_count"
             android:parentActivityName=".view.CountListActivity"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.SupplierMapActivity"
+            android:exported="false"
+            android:label="@string/suppliers_map"
+            android:parentActivityName=".view.SupplierListActivity" />
     </application>
 
 </manifest>

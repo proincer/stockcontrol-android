@@ -63,6 +63,7 @@
     <string name="register">Registrar</string>
     <string name="movement_saved_value">Movimiento guardado. %1$s: nuevo stock %2$d</string>
     <string name="movement_options_not_loaded">Aún no se han cargado los productos o los empleados</string>
+    <string name="suppliers_map">Mapa de proveedores</string>
     <string name="inventory_counts">Recuentos de inventario</string>
     <string name="new_count">Nuevo recuento</string>
     <string name="edit_count">Editar recuento</string>

@@ -20,6 +20,8 @@ public class Supplier {
     private int deliveryDays;
     private boolean active;
     private String registrationDate;
+    private Double latitude;
+    private Double longitude;
 
     @Override
     public String toString() {

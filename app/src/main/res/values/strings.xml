@@ -62,6 +62,7 @@
     <string name="register">Register</string>
     <string name="movement_saved_value">Movement saved. %1$s: new stock %2$d</string>
     <string name="movement_options_not_loaded">Products or employees have not been loaded yet</string>
+    <string name="suppliers_map">Suppliers map</string>
     <string name="inventory_counts">Inventory counts</string>
     <string name="new_count">New count</string>
     <string name="edit_count">Edit count</string>
